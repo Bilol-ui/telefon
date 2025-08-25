@@ -1,0 +1,12 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<h2>Yangi telefon qo‘shish</h2>
+
+<form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm">
+    {% csrf_token %}
+    {{ forma.as_p }}
+    <button type="submit" class="btn btn-primary">Saqlash</button>
+    <a href="{% url 'telefonlar_royxati' %}" class="btn btn-secondary">Bekor qilish</a>
+</form>
+{% endblock %}

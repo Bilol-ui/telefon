@@ -1,0 +1,56 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">📱 Telefonlar ro'yxati</h2>
+
+<div class="row">
+    {% for tel in telefonlar %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div id="carousel-{{ tel.id }}" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+
+                    {% if tel.rasm1 %}
+                    <div class="carousel-item active">
+                        <img src="{{ tel.rasm1.url }}" class="d-block w-100" style="height: 250px; object-fit: cover;">
+                    </div>
+                    {% endif %}
+
+                    {% if tel.rasm2 %}
+                    <div class="carousel-item {% if not tel.rasm1 %}active{% endif %}">
+                        <img src="{{ tel.rasm2.url }}" class="d-block w-100" style="height: 250px; object-fit: cover;">
+                    </div>
+                    {% endif %}
+
+                    {% if tel.rasm3 %}
+                    <div class="carousel-item {% if not tel.rasm1 and not tel.rasm2 %}active{% endif %}">
+                        <img src="{{ tel.rasm3.url }}" class="d-block w-100" style="height: 250px; object-fit: cover;">
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% if tel.rasm2 or tel.rasm3 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ tel.id }}" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ tel.id }}" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+                {% endif %}
+            </div>
+
+            <div class="card-body">
+                <h5 class="card-title">{{ tel.nomi }}</h5>
+                <p class="card-text">{{ tel.tafsilot|truncatewords:20 }}</p>
+                <p class="text-success fw-bold">{{ tel.narx }} $</p>
+{#                <a href="{% url 'telefon_ochirish' tel.id %}" class="btn btn-sm btn-danger">🗑 O'chirish</a>#}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not telefonlar %}
+<p class="text-muted">Hozircha hech qanday telefon qo‘shilmagan.</p>
+{% endif %}
+{% endblock %}
